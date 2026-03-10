@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Women's Day Surprise</title>
+
+<style>
+
+/* GENERAL PAGE STYLE */
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:linear-gradient(135deg,#ffb6c1,#ffd6e7,#ffeaf3);
+overflow:hidden;
+}
+
+/* Card */
+
+.card{
+background:white;
+padding:30px;
+border-radius:20px;
+width:90%;
+max-width:420px;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+/* Text */
+
+.tag{
+color:#ff4d88;
+font-weight:bold;
+letter-spacing:2px;
+font-size:12px;
+}
+
+h1{
+margin:10px 0;
+color:#333;
+}
+
+.subtitle{
+font-size:14px;
+color:#666;
+}
+
+/* Input */
+
+input{
+padding:10px;
+width:80%;
+border-radius:10px;
+border:1px solid #ddd;
+margin-top:15px;
+}
+
+/* Envelope */
+
+.envelope{
+width:130px;
+height:90px;
+background:#ff7aa2;
+margin:30px auto;
+position:relative;
+cursor:pointer;
+border-radius:6px;
+}
+
+.envelope:before{
+content:'';
+position:absolute;
+top:0;
+left:0;
+width:0;
+height:0;
+border-left:65px solid transparent;
+border-right:65px solid transparent;
+border-top:45px solid #ff4d88;
+transform-origin:top;
+transition:0.6s;
+}
+
+.envelope.open:before{
+transform:rotateX(180deg);
+}
+
+/* Letter */
+
+.letter{
+background:#fff0f5;
+padding:20px;
+border-radius:10px;
+display:none;
+margin-top:20px;
+}
+
+.message{
+font-size:14px;
+line-height:1.6;
+color:#444;
+min-height:180px;
+white-space:pre-line;
+}
+
+/* Floating hearts */
+
+.heart{
+position:absolute;
+font-size:20px;
+color:#ff4d88;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:0}
+50%{opacity:1}
+100%{transform:translateY(-10vh);opacity:0}
+}
+
+/* Share button */
+
+.share-btn{
+margin-top:15px;
+background:#25D366;
+color:white;
+padding:10px 15px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+display:none;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="card">
+
+<div class="tag">SPECIAL DELIVERY</div>
+
+<h1 id="title">Happy Women's Day</h1>
+
+<div class="subtitle">Something from the heart, just for you</div>
+
+<input id="nameInput" placeholder="Enter her name">
+
+<div class="envelope" id="envelope"></div>
+
+<div class="letter" id="letter">
+
+<div class="message" id="message"></div>
+
+<button class="share-btn" id="shareBtn">
+Share on WhatsApp 💌
+</button>
+
+</div>
+</div>
+
+<!-- Background Music -->
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8f7a91c6f.mp3?filename=romantic-background-11262.mp3">
+</audio>
+
+<script>
+
+/* Floating Hearts */
+
+function createHearts(){
+const heart=document.createElement("div")
+heart.classList.add("heart")
+heart.innerHTML="❤"
+heart.style.left=Math.random()*100+"vw"
+heart.style.animationDuration=(3+Math.random()*3)+"s"
+document.body.appendChild(heart)
+
+setTimeout(()=>heart.remove(),6000)
+}
+
+setInterval(createHearts,400)
+
+/* Typing Animation */
+
+function typeWriter(text,element){
+let i=0
+element.innerHTML=""
+
+function typing(){
+if(i<text.length){
+element.innerHTML+=text.charAt(i)
+i++
+setTimeout(typing,30)
+}
+}
+
+typing()
+}
+
+/* Elements */
+
+const envelope=document.getElementById("envelope")
+const letter=document.getElementById("letter")
+const message=document.getElementById("message")
+const nameInput=document.getElementById("nameInput")
+const title=document.getElementById("title")
+const music=document.getElementById("music")
+const shareBtn=document.getElementById("shareBtn")
+
+/* Envelope Click */
+
+envelope.addEventListener("click",()=>{
+
+const name=nameInput.value || "My Love"
+
+title.innerText=`Happy Women's Day, My ${name}!`
+
+const text=`My Dear ${name},
+
+Today is not just about celebrating women — it's about celebrating you.
+
+Your strength, your kindness, your dreams, and the way you make the world brighter just by being in it.
+
+You inspire me every day with your courage, your heart, and the way you chase your dreams.
+
+I'm incredibly lucky to walk beside such a beautiful and strong woman.
+
+Never forget how special you are.
+
+Forever yours ❤️`
+
+envelope.classList.add("open")
+
+setTimeout(()=>{
+
+letter.style.display="block"
+typeWriter(text,message)
+
+shareBtn.style.display="inline-block"
+
+launchConfetti()
+
+music.play().catch(()=>{})
+
+},500)
+
+})
+
+/* WhatsApp Share */
+
+shareBtn.addEventListener("click",()=>{
+
+const url=window.location.href
+
+const msg=`Someone sent you a Women's Day surprise 💖\n${url}`
+
+window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`)
+
+})
+
+/* Confetti */
+
+const canvas=document.getElementById("confetti")
+const ctx=canvas.getContext("2d")
+
+function resizeCanvas(){
+canvas.width=window.innerWidth
+canvas.height=window.innerHeight
+}
+
+resizeCanvas()
+window.addEventListener("resize",resizeCanvas)
+
+let confetti=[]
+
+function launchConfetti(){
+
+for(let i=0;i<150;i++){
+
+confetti.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*6+2
+})
+
+}
+
+draw()
+
+}
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height)
+
+ctx.fillStyle="pink"
+
+confetti.forEach(c=>{
+ctx.beginPath()
+ctx.arc(c.x,c.y,c.r,0,Math.PI*2)
+ctx.fill()
+})
+
+update()
+
+requestAnimationFrame(draw)
+
+}
+
+function update(){
+
+confetti.forEach(c=>{
+c.y+=2
+if(c.y>canvas.height)c.y=0
+})
+
+}
+
+</script>
+
+</body>
+</html>
