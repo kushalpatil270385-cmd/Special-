@@ -7,11 +7,11 @@
 
 <style>
 
-/* GENERAL PAGE STYLE */
+/* PAGE STYLE */
 
 body{
 margin:0;
-font-family:'Segoe UI',sans-serif;
+font-family:Segoe UI, sans-serif;
 height:100vh;
 display:flex;
 justify-content:center;
@@ -105,11 +105,10 @@ margin-top:20px;
 font-size:14px;
 line-height:1.6;
 color:#444;
-min-height:180px;
 white-space:pre-line;
 }
 
-/* Floating hearts */
+/* Hearts */
 
 .heart{
 position:absolute;
@@ -124,7 +123,7 @@ animation:float 6s linear infinite;
 100%{transform:translateY(-10vh);opacity:0}
 }
 
-/* Share button */
+/* Share Button */
 
 .share-btn{
 margin-top:15px;
@@ -172,12 +171,8 @@ Share on WhatsApp 💌
 </button>
 
 </div>
-</div>
 
-<!-- Background Music -->
-<audio id="music" loop>
-<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8f7a91c6f.mp3?filename=romantic-background-11262.mp3">
-</audio>
+</div>
 
 <script>
 
@@ -220,7 +215,6 @@ const letter=document.getElementById("letter")
 const message=document.getElementById("message")
 const nameInput=document.getElementById("nameInput")
 const title=document.getElementById("title")
-const music=document.getElementById("music")
 const shareBtn=document.getElementById("shareBtn")
 
 /* Envelope Click */
@@ -256,8 +250,6 @@ shareBtn.style.display="inline-block"
 
 launchConfetti()
 
-music.play().catch(()=>{})
-
 },500)
 
 })
@@ -267,7 +259,6 @@ music.play().catch(()=>{})
 shareBtn.addEventListener("click",()=>{
 
 const url=window.location.href
-
 const msg=`Someone sent you a Women's Day surprise 💖\n${url}`
 
 window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`)
@@ -279,13 +270,8 @@ window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`)
 const canvas=document.getElementById("confetti")
 const ctx=canvas.getContext("2d")
 
-function resizeCanvas(){
 canvas.width=window.innerWidth
 canvas.height=window.innerHeight
-}
-
-resizeCanvas()
-window.addEventListener("resize",resizeCanvas)
 
 let confetti=[]
 
